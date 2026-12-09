@@ -8,6 +8,8 @@ no topo da tela, antes que eles sumam. A cor pedida muda a cada 8 segundos e o j
 No fim de cada partida o resultado é enviado para um WebService em JSON, e a tela de histórico
 mostra as últimas partidas e o ranking buscando do mesmo WebService.
 
+O visual dos círculos e o ícone do app (círculo rosa com anel de aproximação) são inspirados em jogos de ritmo como o osu!, mas o desenho é próprio.
+
 **Autora:** Maria Clara Menezes
 
 ---
