@@ -1,0 +1,4 @@
+// Arquivo de build do projeto (Groovy). O app em si e todo em Java.
+plugins {
+    id 'com.android.application' version '8.5.2' apply false
+}
