@@ -1,5 +1,6 @@
 package com.example.cacadordecores;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
@@ -8,6 +9,7 @@ import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.cacadordecores.dados.Preferencias;
+import com.example.cacadordecores.jogo.JogoActivity;
 
 /**
  * Tela inicial: nome do jogo, recorde, nome do jogador e os botoes de nova partida e historico.
@@ -28,6 +30,7 @@ public class MainActivity extends AppCompatActivity {
         txtRecorde = findViewById(R.id.txtRecorde);
         edtJogador = findViewById(R.id.edtJogador);
         Button btnNovaPartida = findViewById(R.id.btnNovaPartida);
+        Button btnHistorico = findViewById(R.id.btnHistorico);
 
         edtJogador.setText(prefs.getJogador());
 
@@ -39,7 +42,7 @@ public class MainActivity extends AppCompatActivity {
                 return;
             }
             prefs.salvarJogador(nome);
-            // TODO abrir a tela do jogo
+            startActivity(new Intent(this, JogoActivity.class));
         });
     }
 
