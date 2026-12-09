@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.cacadordecores.R;
@@ -93,7 +94,27 @@ public class JogoActivity extends AppCompatActivity implements JogoView.Listener
 
     @Override
     public void onFimDeJogo(int pontos, int acertos, int erros, int duracaoSegundos) {
-        // TODO dialogo de fim de jogo
-        finish();
+        boolean recorde = pontos > prefs.getRecorde();
+        if (recorde) {
+            prefs.salvarRecorde(pontos);
+        }
+
+        mostrarDialogoFim(pontos, acertos, erros, duracaoSegundos, recorde);
+    }
+
+    private void mostrarDialogoFim(int pontos, int acertos, int erros, int duracao, boolean recorde) {
+        if (isFinishing() || isDestroyed()) {
+            return;
+        }
+        new AlertDialog.Builder(this)
+                .setTitle(recorde ? R.string.fim_titulo_recorde : R.string.fim_titulo)
+                .setMessage(getString(R.string.fim_mensagem, pontos, acertos, erros, duracao))
+                .setCancelable(false)
+                .setPositiveButton(R.string.btn_jogar_novamente, (dialog, which) -> {
+                    ultimoSegundoMostrado = -1;
+                    jogoView.reiniciar();
+                })
+                .setNegativeButton(R.string.btn_voltar, (dialog, which) -> finish())
+                .show();
     }
 }
