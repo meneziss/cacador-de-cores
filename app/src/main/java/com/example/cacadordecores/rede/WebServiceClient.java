@@ -7,6 +7,7 @@ import android.util.Log;
 import com.example.cacadordecores.dados.Jogada;
 import com.example.cacadordecores.dados.Preferencias;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.BufferedReader;
@@ -15,7 +16,10 @@ import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -24,6 +28,7 @@ import java.util.concurrent.Executors;
  * Comunicacao com o WebService do professor (PHP + MySQL), sempre em JSON.
  *
  * POST api/jogadas.php  -> cadastra a partida
+ * GET  api/jogadas.php?grupo=...&limite=... -> lista as partidas (mais recentes primeiro)
  *
  * As chamadas rodam numa thread separada (a rede nao pode rodar na thread principal)
  * e o resultado volta pra thread da interface pelo Handler.
@@ -115,6 +120,78 @@ public class WebServiceClient {
             if (!json.optBoolean("sucesso", true)) {
                 throw new Exception(json.optString("mensagem", "servidor recusou a partida"));
             }
+        } finally {
+            con.disconnect();
+        }
+    }
+
+    // =============== GET ===============
+
+    /** As 10 partidas mais recentes deste jogo. */
+    public static void buscarRecentes(final Callback<List<Jogada>> callback) {
+        executor.execute(() -> {
+            try {
+                List<Jogada> lista = getSincrono(10);
+                handlerPrincipal.post(() -> callback.onSucesso(lista));
+            } catch (Exception e) {
+                Log.e(TAG, "Falha no GET: " + e.getMessage());
+                handlerPrincipal.post(() -> callback.onErro(e.getMessage()));
+            }
+        });
+    }
+
+    /** Top 10 por pontuacao. O servidor so ordena por data, entao a ordenacao e feita aqui. */
+    public static void buscarRanking(final Callback<List<Jogada>> callback) {
+        executor.execute(() -> {
+            try {
+                List<Jogada> todas = getSincrono(500);
+                Collections.sort(todas, (a, b) -> {
+                    if (b.getPontuacao() != a.getPontuacao()) {
+                        return Integer.compare(b.getPontuacao(), a.getPontuacao());
+                    }
+                    // empate: quem fez em menos tempo fica na frente
+                    return Integer.compare(a.getDuracao(), b.getDuracao());
+                });
+                List<Jogada> top10 = new ArrayList<>(todas.subList(0, Math.min(10, todas.size())));
+                handlerPrincipal.post(() -> callback.onSucesso(top10));
+            } catch (Exception e) {
+                Log.e(TAG, "Falha no GET: " + e.getMessage());
+                handlerPrincipal.post(() -> callback.onErro(e.getMessage()));
+            }
+        });
+    }
+
+    private static List<Jogada> getSincrono(int limite) throws Exception {
+        String endereco = URL_API + "?grupo=" + URLEncoder.encode(GRUPO, "UTF-8") + "&limite=" + limite;
+        Log.d(TAG, "GET " + endereco);
+
+        HttpURLConnection con = (HttpURLConnection) new URL(endereco).openConnection();
+        try {
+            con.setRequestMethod("GET");
+            con.setConnectTimeout(TIMEOUT_MS);
+            con.setReadTimeout(TIMEOUT_MS);
+            con.setRequestProperty("Accept", "application/json");
+
+            int codigo = con.getResponseCode();
+            String resposta = lerResposta(con, codigo);
+            Log.d(TAG, "  resposta HTTP " + codigo + ": " + resposta);
+
+            if (codigo != HttpURLConnection.HTTP_OK) {
+                throw new Exception("HTTP " + codigo);
+            }
+
+            JSONObject json = new JSONObject(resposta);
+            if (!json.optBoolean("sucesso", false)) {
+                throw new Exception("servidor respondeu sucesso=false");
+            }
+            JSONArray array = json.optJSONArray("jogadas");
+            List<Jogada> lista = new ArrayList<>();
+            if (array != null) {
+                for (int i = 0; i < array.length(); i++) {
+                    lista.add(Jogada.fromJson(array.getJSONObject(i)));
+                }
+            }
+            return lista;
         } finally {
             con.disconnect();
         }

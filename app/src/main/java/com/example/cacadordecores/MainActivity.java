@@ -10,6 +10,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.cacadordecores.dados.Preferencias;
+import com.example.cacadordecores.historico.HistoricoActivity;
 import com.example.cacadordecores.jogo.JogoActivity;
 import com.example.cacadordecores.rede.WebServiceClient;
 
@@ -46,6 +47,8 @@ public class MainActivity extends AppCompatActivity {
             prefs.salvarJogador(nome);
             startActivity(new Intent(this, JogoActivity.class));
         });
+
+        btnHistorico.setOnClickListener(v -> startActivity(new Intent(this, HistoricoActivity.class)));
     }
 
     @Override

@@ -25,6 +25,12 @@
             android:name=".jogo.JogoActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".historico.HistoricoActivity"
+            android:exported="false"
+            android:label="@string/historico_titulo"
+            android:screenOrientation="portrait" />
     </application>
 
 </manifest>
