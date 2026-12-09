@@ -173,6 +173,11 @@ public class JogoView extends View {
         invalidate();
     }
 
+    /** true enquanto a partida nao terminou (contagem ou jogando). */
+    public boolean emAndamento() {
+        return estado != ESTADO_FIM;
+    }
+
     private void avisarTudo() {
         if (listener != null) {
             listener.onPlacarMudou(pontos, combo);

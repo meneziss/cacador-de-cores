@@ -6,6 +6,7 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -30,6 +31,7 @@ public class JogoActivity extends AppCompatActivity implements JogoView.Listener
     private Preferencias prefs;
     private Sons sons;
     private int ultimoSegundoMostrado = -1;
+    private boolean dialogoDesistenciaAberto = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -48,6 +50,18 @@ public class JogoActivity extends AppCompatActivity implements JogoView.Listener
         sons = new Sons(this);
         jogoView.setSons(sons);
         jogoView.setListener(this);
+
+        // botao/gesto "voltar" do Android durante a partida: pergunta antes de desistir
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                if (jogoView.emAndamento()) {
+                    mostrarDialogoDesistencia();
+                } else {
+                    finish();
+                }
+            }
+        });
     }
 
     @Override
@@ -65,7 +79,29 @@ public class JogoActivity extends AppCompatActivity implements JogoView.Listener
     @Override
     protected void onResume() {
         super.onResume();
-        jogoView.continuar();
+        // se o alerta de desistencia estiver aberto, o jogo continua pausado
+        if (!dialogoDesistenciaAberto) {
+            jogoView.continuar();
+        }
+    }
+
+    /** AlertDialog opcional do enunciado: confirma se o jogador quer mesmo desistir. */
+    private void mostrarDialogoDesistencia() {
+        jogoView.pausar();
+        dialogoDesistenciaAberto = true;
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.desistir_titulo)
+                .setMessage(R.string.desistir_mensagem)
+                .setCancelable(false)
+                .setPositiveButton(R.string.btn_desistir, (dialog, which) -> {
+                    dialogoDesistenciaAberto = false;
+                    finish(); // partida abandonada nao conta e nao e enviada
+                })
+                .setNegativeButton(R.string.btn_continuar, (dialog, which) -> {
+                    dialogoDesistenciaAberto = false;
+                    jogoView.continuar();
+                })
+                .show();
     }
 
     // ---------------- eventos vindos do JogoView ----------------

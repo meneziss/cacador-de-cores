@@ -17,6 +17,10 @@
     <string name="fim_mensagem">Pontuação: %1$d\nAcertos: %2$d\nErros: %3$d\nDuração: %4$ds</string>
     <string name="btn_jogar_novamente">Jogar novamente</string>
     <string name="btn_voltar">Voltar ao menu</string>
+    <string name="desistir_titulo">Desistir da partida?</string>
+    <string name="desistir_mensagem">Se sair agora, esta partida não será salva nem enviada ao servidor.</string>
+    <string name="btn_desistir">Desistir</string>
+    <string name="btn_continuar">Continuar jogando</string>
     <string name="envio_ok">Partida enviada para o servidor ✔</string>
     <string name="envio_falhou">Sem conexão: a partida foi guardada e será enviada depois</string>
     <string name="pendentes_enviadas">%1$d partida(s) pendente(s) enviada(s) ao servidor</string>
