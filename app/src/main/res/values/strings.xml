@@ -1,0 +1,31 @@
+<resources>
+    <string name="app_name">Caçador de Cores</string>
+    <string name="subtitulo">Toque só nos círculos da cor pedida antes que eles sumam!</string>
+    <string name="recorde_formato">Recorde: %1$d pontos</string>
+    <string name="hint_jogador">Seu nome</string>
+    <string name="btn_nova_partida">Nova partida</string>
+    <string name="btn_historico">Histórico de jogadas</string>
+    <string name="como_jogar">Como jogar:\n• Toque nos círculos da cor que aparece no topo (+10, com combo até x5)\n• Errou a cor? −15 pontos e −2 segundos\n• Círculo dourado com relógio dá +3 segundos\n• A cor alvo muda a cada 8 segundos e o jogo vai ficando mais rápido</string>
+
+    <string name="pontos_formato">%1$d pts</string>
+    <string name="tempo_formato">%1$ds</string>
+    <string name="combo_formato">Combo x%1$d</string>
+    <string name="alvo_formato">Toque no %1$s</string>
+
+    <string name="fim_titulo">Fim de jogo!</string>
+    <string name="fim_titulo_recorde">Novo recorde!</string>
+    <string name="fim_mensagem">Pontuação: %1$d\nAcertos: %2$d\nErros: %3$d\nDuração: %4$ds</string>
+    <string name="btn_jogar_novamente">Jogar novamente</string>
+    <string name="btn_voltar">Voltar ao menu</string>
+    <string name="envio_ok">Partida enviada para o servidor ✔</string>
+    <string name="envio_falhou">Sem conexão: a partida foi guardada e será enviada depois</string>
+    <string name="pendentes_enviadas">%1$d partida(s) pendente(s) enviada(s) ao servidor</string>
+
+    <string name="historico_titulo">Histórico de jogadas</string>
+    <string name="aba_recentes">Últimas 10</string>
+    <string name="aba_ranking">Ranking top 10</string>
+    <string name="lista_vazia">Nenhuma partida registrada ainda.\nJogue uma partida para aparecer aqui!</string>
+    <string name="erro_rede">Não foi possível carregar o histórico.\nVerifique sua conexão com a internet.</string>
+    <string name="btn_tentar_novamente">Tentar novamente</string>
+    <string name="item_detalhe">%1$s • %2$ds de jogo</string>
+</resources>

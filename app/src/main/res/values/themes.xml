@@ -1,0 +1,11 @@
+<resources>
+    <style name="Theme.CacadorDeCores" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/primaria</item>
+        <item name="colorPrimaryVariant">@color/primaria_escura</item>
+        <item name="colorOnPrimary">@color/texto</item>
+        <item name="colorSecondary">@color/destaque</item>
+        <item name="colorOnSecondary">@color/texto_escuro</item>
+        <item name="android:statusBarColor">@color/fundo</item>
+        <item name="android:windowBackground">@color/fundo</item>
+    </style>
+</resources>
