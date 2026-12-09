@@ -39,7 +39,7 @@ A partida dura **45 segundos** (fora os bônus/penalidades). Antes de começar t
 | Funcionar offline | o jogo não depende de rede; se o POST falhar a partida fica numa fila no SharedPreferences e é reenviada depois |
 | Histórico com RecyclerView: 10 mais recentes, top 10 com top 3 destacado, mensagem de lista vazia/erro | `historico/HistoricoActivity` + `JogadaAdapter` |
 
-Extras: animações simples (placar "pulando", troca de cor, anéis e textos flutuantes nos toques), círculo bônus de tempo e combo.
+Extras: efeitos sonoros (acerto, erro, bônus, contagem, troca de cor e fim de jogo, com o som de acerto ficando mais agudo conforme o combo), animações simples (placar "pulando", troca de cor, anéis e textos flutuantes nos toques), círculo bônus de tempo e combo.
 
 ## Arquitetura
 
@@ -49,7 +49,8 @@ app/src/main/java/com/example/cacadordecores/
 ├── jogo/
 │   ├── JogoActivity.java      placar, tempo, cor alvo, fim de jogo (AlertDialog) e envio do resultado
 │   ├── JogoView.java          View customizada com o loop do jogo, desenho no Canvas e toques
-│   └── Circulo.java           cada círculo da tela (posição, cor, tempo de vida)
+│   ├── Circulo.java           cada círculo da tela (posição, cor, tempo de vida)
+│   └── Sons.java              efeitos sonoros com SoundPool (arquivos em res/raw)
 ├── historico/
 │   ├── HistoricoActivity.java tela de histórico (abas "Últimas 10" e "Ranking top 10")
 │   └── JogadaAdapter.java     adapter do RecyclerView (top 3 em ouro, prata e bronze)

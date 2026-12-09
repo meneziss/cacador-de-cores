@@ -56,6 +56,7 @@ public class JogoView extends View {
     }
 
     private Listener listener;
+    private Sons sons;
     private final Random random = new Random();
     private final List<Circulo> circulos = new ArrayList<>();
     private final List<Efeito> efeitos = new ArrayList<>();
@@ -82,6 +83,8 @@ public class JogoView extends View {
     private int erros;
     private int sequencia;
     private int combo;
+
+    private int ultimoNumeroContagem;
 
     // flashes de feedback (1 = forte, 0 = apagado)
     private float flashErro = 0f;
@@ -127,6 +130,10 @@ public class JogoView extends View {
         reiniciar();
     }
 
+    public void setSons(Sons sons) {
+        this.sons = sons;
+    }
+
     public void setListener(Listener listener) {
         this.listener = listener;
         avisarTudo();
@@ -138,6 +145,7 @@ public class JogoView extends View {
         efeitos.clear();
         estado = ESTADO_CONTAGEM;
         tempoContagem = TEMPO_CONTAGEM_MS;
+        ultimoNumeroContagem = 0;
         tempoRestante = TEMPO_TOTAL_MS;
         tempoJogado = 0;
         proximoSpawn = 0;
@@ -202,8 +210,18 @@ public class JogoView extends View {
 
         if (estado == ESTADO_CONTAGEM) {
             tempoContagem -= dt;
+            int numero = (int) Math.ceil(tempoContagem / 1000.0);
+            if (numero > 0 && numero != ultimoNumeroContagem) {
+                ultimoNumeroContagem = numero;
+                if (sons != null) {
+                    sons.tocarContagem();
+                }
+            }
             if (tempoContagem <= 0) {
                 estado = ESTADO_JOGANDO;
+                if (sons != null) {
+                    sons.tocarLargada();
+                }
             }
             return;
         }
@@ -229,6 +247,9 @@ public class JogoView extends View {
             corAlvo = nova;
             proximaTrocaCor = TROCA_COR_MS;
             flashTroca = 1f;
+            if (sons != null) {
+                sons.tocarTrocaCor();
+            }
             if (listener != null) {
                 listener.onCorAlvoMudou(corAlvo);
             }
@@ -338,6 +359,9 @@ public class JogoView extends View {
         tempoRestante = 0;
         circulos.clear();
         invalidate();
+        if (sons != null) {
+            sons.tocarFim();
+        }
         if (listener != null) {
             int duracao = Math.round(tempoJogado / 1000f);
             listener.onFimDeJogo(pontos, acertos, erros, duracao);
@@ -381,6 +405,9 @@ public class JogoView extends View {
             tempoRestante += 3000;
             efeitos.add(new Efeito(c.x, c.y, "+3s", COR_BONUS, false, 0));
             efeitos.add(new Efeito(c.x, c.y, null, COR_BONUS, true, c.raioAtual()));
+            if (sons != null) {
+                sons.tocarBonus();
+            }
         } else if (c.indiceCor == corAlvo) {
             acertos++;
             sequencia++;
@@ -389,6 +416,9 @@ public class JogoView extends View {
             pontos += ganho;
             efeitos.add(new Efeito(c.x, c.y, "+" + ganho, Color.parseColor("#69F0AE"), false, 0));
             efeitos.add(new Efeito(c.x, c.y, null, Color.parseColor("#69F0AE"), true, c.raioAtual()));
+            if (sons != null) {
+                sons.tocarAcerto(combo);
+            }
         } else {
             erros++;
             sequencia = 0;
@@ -397,6 +427,9 @@ public class JogoView extends View {
             tempoRestante -= 2000;
             flashErro = 1f;
             efeitos.add(new Efeito(c.x, c.y, "-15  -2s", Color.parseColor("#FF5252"), false, 0));
+            if (sons != null) {
+                sons.tocarErro();
+            }
         }
         if (listener != null) {
             listener.onPlacarMudou(pontos, combo);

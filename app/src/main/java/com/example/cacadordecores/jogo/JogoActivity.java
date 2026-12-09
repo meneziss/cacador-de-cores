@@ -28,6 +28,7 @@ public class JogoActivity extends AppCompatActivity implements JogoView.Listener
     private ProgressBar barraTempo;
 
     private Preferencias prefs;
+    private Sons sons;
     private int ultimoSegundoMostrado = -1;
 
     @Override
@@ -44,7 +45,15 @@ public class JogoActivity extends AppCompatActivity implements JogoView.Listener
         barraTempo = findViewById(R.id.barraTempo);
         jogoView = findViewById(R.id.jogoView);
 
+        sons = new Sons(this);
+        jogoView.setSons(sons);
         jogoView.setListener(this);
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        sons.liberar();
     }
 
     @Override
