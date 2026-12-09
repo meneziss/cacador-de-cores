@@ -4,12 +4,19 @@ import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.widget.ProgressBar;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.cacadordecores.R;
+import com.example.cacadordecores.dados.Jogada;
 import com.example.cacadordecores.dados.Preferencias;
+import com.example.cacadordecores.rede.WebServiceClient;
+
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
 
 public class JogoActivity extends AppCompatActivity implements JogoView.Listener {
 
@@ -99,7 +106,29 @@ public class JogoActivity extends AppCompatActivity implements JogoView.Listener
             prefs.salvarRecorde(pontos);
         }
 
+        String data = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(new Date());
+        Jogada jogada = new Jogada(prefs.getJogador(), WebServiceClient.GRUPO, data, pontos, duracaoSegundos, recorde);
+        enviarParaServidor(jogada);
+
         mostrarDialogoFim(pontos, acertos, erros, duracaoSegundos, recorde);
+    }
+
+    private void enviarParaServidor(Jogada jogada) {
+        WebServiceClient.enviarJogada(jogada, new WebServiceClient.Callback<Void>() {
+            @Override
+            public void onSucesso(Void resultado) {
+                Toast.makeText(getApplicationContext(), R.string.envio_ok, Toast.LENGTH_SHORT).show();
+                // aproveita que tem internet e manda as que ficaram pra tras
+                WebServiceClient.enviarPendentes(prefs, total -> { });
+            }
+
+            @Override
+            public void onErro(String mensagem) {
+                // sem internet: guarda pra mandar depois, o jogo continua normal
+                prefs.adicionarPendente(jogada);
+                Toast.makeText(getApplicationContext(), R.string.envio_falhou, Toast.LENGTH_LONG).show();
+            }
+        });
     }
 
     private void mostrarDialogoFim(int pontos, int acertos, int erros, int duracao, boolean recorde) {
