@@ -1,0 +1,99 @@
+package com.example.cacadordecores.jogo;
+
+import android.content.res.ColorStateList;
+import android.os.Bundle;
+import android.widget.ProgressBar;
+import android.widget.TextView;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.example.cacadordecores.R;
+import com.example.cacadordecores.dados.Preferencias;
+
+public class JogoActivity extends AppCompatActivity implements JogoView.Listener {
+
+    private JogoView jogoView;
+    private TextView txtPontos;
+    private TextView txtCombo;
+    private TextView txtTempo;
+    private TextView txtCorAlvo;
+    private ProgressBar barraTempo;
+
+    private Preferencias prefs;
+    private int ultimoSegundoMostrado = -1;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_jogo);
+
+        prefs = new Preferencias(this);
+
+        txtPontos = findViewById(R.id.txtPontos);
+        txtCombo = findViewById(R.id.txtCombo);
+        txtTempo = findViewById(R.id.txtTempo);
+        txtCorAlvo = findViewById(R.id.txtCorAlvo);
+        barraTempo = findViewById(R.id.barraTempo);
+        jogoView = findViewById(R.id.jogoView);
+
+        jogoView.setListener(this);
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        jogoView.pausar();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        jogoView.continuar();
+    }
+
+    // ---------------- eventos vindos do JogoView ----------------
+
+    @Override
+    public void onPlacarMudou(int pontos, int combo) {
+        txtPontos.setText(getString(R.string.pontos_formato, pontos));
+        txtCombo.setText(getString(R.string.combo_formato, combo));
+        txtCombo.setAlpha(combo > 1 ? 1f : 0.4f);
+        // pulinho no placar pra dar feedback
+        txtPontos.animate().cancel();
+        txtPontos.setScaleX(1.2f);
+        txtPontos.setScaleY(1.2f);
+        txtPontos.animate().scaleX(1f).scaleY(1f).setDuration(150).start();
+    }
+
+    @Override
+    public void onTempoMudou(long tempoRestanteMs, long tempoTotalMs) {
+        int segundos = (int) Math.ceil(tempoRestanteMs / 1000.0);
+        if (segundos != ultimoSegundoMostrado) {
+            ultimoSegundoMostrado = segundos;
+            txtTempo.setText(getString(R.string.tempo_formato, segundos));
+            // ultimos 10 segundos ficam em vermelho
+            txtTempo.setTextColor(getColor(segundos <= 10 ? R.color.vermelho : R.color.texto));
+        }
+        int progresso = (int) (1000 * Math.min(1.0, tempoRestanteMs / (double) tempoTotalMs));
+        barraTempo.setProgress(progresso);
+    }
+
+    @Override
+    public void onCorAlvoMudou(int indiceCor) {
+        int cor = JogoView.CORES[indiceCor];
+        txtCorAlvo.setText(getString(R.string.alvo_formato, JogoView.NOMES_CORES[indiceCor]));
+        txtCorAlvo.setBackgroundTintList(ColorStateList.valueOf(cor));
+        // amarelo com texto branco nao da pra ler
+        txtCorAlvo.setTextColor(getColor(indiceCor == 3 ? R.color.texto_escuro : R.color.texto));
+        txtCorAlvo.animate().cancel();
+        txtCorAlvo.setScaleX(1.1f);
+        txtCorAlvo.setScaleY(1.1f);
+        txtCorAlvo.animate().scaleX(1f).scaleY(1f).setDuration(250).start();
+    }
+
+    @Override
+    public void onFimDeJogo(int pontos, int acertos, int erros, int duracaoSegundos) {
+        // TODO dialogo de fim de jogo
+        finish();
+    }
+}
