@@ -27,5 +27,6 @@
     <string name="lista_vazia">Nenhuma partida registrada ainda.\nJogue uma partida para aparecer aqui!</string>
     <string name="erro_rede">Não foi possível carregar o histórico.\nVerifique sua conexão com a internet.</string>
     <string name="btn_tentar_novamente">Tentar novamente</string>
+    <string name="btn_voltar_desc">Voltar</string>
     <string name="item_detalhe">%1$s • %2$ds de jogo</string>
 </resources>

@@ -56,6 +56,7 @@ public class HistoricoActivity extends AppCompatActivity {
             }
         });
         btnTentarNovamente.setOnClickListener(v -> carregar());
+        findViewById(R.id.btnVoltar).setOnClickListener(v -> finish());
 
         carregar();
     }
