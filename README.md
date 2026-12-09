@@ -37,7 +37,7 @@ A partida dura **45 segundos** (fora os bônus/penalidades). Antes de começar t
 | GET para consultar | `WebServiceClient.buscarRecentes()` e `buscarRanking()` |
 | Sem dados mockados | o histórico só mostra o que vem do servidor |
 | Funcionar offline | o jogo não depende de rede; se o POST falhar a partida fica numa fila no SharedPreferences e é reenviada depois |
-| Histórico com RecyclerView: 10 mais recentes, top 10 com top 3 destacado, mensagem de lista vazia/erro | `historico/HistoricoActivity` + `JogadaAdapter` |
+| Histórico com RecyclerView: 10 mais recentes, top 10, as 3 maiores pontuações destacadas nas duas abas, mensagem de lista vazia/erro | `historico/HistoricoActivity` + `JogadaAdapter` |
 
 Extras: efeitos sonoros (acerto, erro, bônus, contagem, troca de cor e fim de jogo, com o som de acerto ficando mais agudo conforme o combo), animações simples (placar "pulando", troca de cor, anéis e textos flutuantes nos toques), círculo bônus de tempo e combo.
 
@@ -53,7 +53,7 @@ app/src/main/java/com/example/cacadordecores/
 │   └── Sons.java              efeitos sonoros com SoundPool (arquivos em res/raw)
 ├── historico/
 │   ├── HistoricoActivity.java tela de histórico (abas "Últimas 10" e "Ranking top 10")
-│   └── JogadaAdapter.java     adapter do RecyclerView (top 3 em ouro, prata e bronze)
+│   └── JogadaAdapter.java     adapter do RecyclerView (3 maiores pontuações em ouro, prata e bronze)
 ├── rede/
 │   └── WebServiceClient.java  chamadas HTTP (HttpURLConnection + org.json) numa thread separada
 └── dados/
