@@ -33,6 +33,7 @@ A partida dura **45 segundos** (fora os bônus/penalidades). Antes de começar t
 | Pontuação em tempo real, tempo limite, feedback visual e jogar novamente | `JogoView` (Canvas) + `JogoActivity` |
 | Recorde salvo em SharedPreferences | `dados/Preferencias.java` |
 | AlertDialog no fim com "Jogar novamente" ou "Voltar" | `JogoActivity.mostrarDialogoFim()` |
+| (Opcional) AlertDialog para confirmar a desistência ao apertar "voltar" durante a partida | `JogoActivity.mostrarDialogoDesistencia()` |
 | POST ao fim de cada partida (jogador, data, pontos, duração, recorde) | `rede/WebServiceClient.enviarJogada()` |
 | GET para consultar | `WebServiceClient.buscarRecentes()` e `buscarRanking()` |
 | Sem dados mockados | o histórico só mostra o que vem do servidor |
